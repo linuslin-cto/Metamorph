@@ -1,75 +1,169 @@
-﻿# Metamorph
+﻿<p align="center">
+  <img src="https://img.shields.io/badge/Metamorph-Recursive%20Agent%20Harnessing-0f172a?style=for-the-badge" alt="Metamorph" />
+</p>
 
-[![Java](https://img.shields.io/badge/Java-21+-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Maven](https://img.shields.io/badge/Maven-3.9+-C71A36?logo=apachemaven&logoColor=white)](https://maven.apache.org/)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Eval](https://img.shields.io/badge/self--evolution%20eval-PASS%20%2F%20100-brightgreen)](docs/EVAL.md)
-[![GitHub stars](https://img.shields.io/github/stars/linuslin-cto/Metamorph)](https://github.com/linuslin-cto/Metamorph)
+<p align="center">
+  <strong>Evolve the system around the model — not the weights.</strong><br/>
+  A Java implementation of budgeted <em>Propose → Probe → Compose</em> recursive harnessing for an open world.
+</p>
 
-**English** | [简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="https://github.com/linuslin-cto/Metamorph/stargazers"><img src="https://img.shields.io/github/stars/linuslin-cto/Metamorph?style=flat-square&logo=github" alt="Stars" /></a>
+  <a href="https://openjdk.org/"><img src="https://img.shields.io/badge/Java-21+-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" /></a>
+  <a href="https://maven.apache.org/"><img src="https://img.shields.io/badge/Maven-3.9+-C71A36?style=flat-square&logo=apachemaven&logoColor=white" alt="Maven" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=flat-square" alt="License" /></a>
+  <a href="docs/EVAL.md"><img src="https://img.shields.io/badge/offline%20eval-PASS%20%2F%20100-2f9e44?style=flat-square" alt="Eval" /></a>
+  <a href="https://arxiv.org/abs/2610.14224"><img src="https://img.shields.io/badge/paper-arXiv%3A2610.14224-b31b1b?style=flat-square" alt="Paper" /></a>
+</p>
 
-> Recursive agent harnessing for an open world — improve the **system around the model**, not the weights.
-
-A **harness** is everything that turns a model into an agent: prompts, tools, memory, skills, scripts, and orchestration.  
-**Metamorph** treats that harness as an evolvable artifact. With model weights fixed, it runs a budgeted **Propose → Probe → Compose** loop, keeps transferable lessons in a domain **Library**, and scores results through **Judge → Report**.
-
-| | |
-|---|---|
-| Coordinates | `com.metamorph:metamorph` |
-| Repository | https://github.com/linuslin-cto/Metamorph |
-| Offline demo | No API keys required |
-| Config prefix | `METAMORPH_*` |
+<p align="center">
+  <a href="README.md"><b>English</b></a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.de.md">Deutsch</a>
+</p>
 
 ---
 
 ## Why Metamorph?
 
-Most agent stacks ship a static prompt + tool surface and score once.  
-Metamorph instead asks: *can the execution environment improve itself across tasks?*
+Most agent stacks ship a **fixed prompt + tool surface**, score once, and call it a day.  
+Open-world work does not stay still — tasks drift, domains shift, and graders rarely ride along in context.
 
-1. **Propose** — edit the harness under improvement budget **P**
-2. **Probe** — execute candidates under rollout budget **R**
-3. **Compose** — accept or reject edits (`acceptTree`)
-4. **Library** — retain evidence-backed lessons for later tasks
-5. **Judge / Report** — grade selections into mode×k figures
+**Metamorph** asks a harder question:
 
-**Budgets (paper identity):** `R = 4k` rollouts, `P = 3k` improvement stages per mode.  
-**Modes:** `agg` (parallel) and `seq` (sequential).
+> Can the *execution environment* improve itself across tasks while model weights stay frozen?
 
-Offline contract: [`docs/EVAL.md`](docs/EVAL.md) — currently **PASS / 100**.  
-Paper main-table service (separate Python process): [metamorph-eval-service](https://github.com/linuslin-cto/metamorph-eval-service) · snapshot [`docs/MAIN_TABLE.md`](docs/MAIN_TABLE.md).
+It treats the **harness** — prompts, guardrails, memory, tools, skills, scripts, plugins — as an evolvable artifact. Each task runs a budgeted **Propose → Probe → Compose** loop; successful harnesses and evidence-backed lessons land in a domain **Library** for the next job.
 
----
+| | |
+|---|---|
+| Coordinates | `com.metamorph:metamorph` |
+| Repository | https://github.com/linuslin-cto/Metamorph |
+| Offline demo | **No API keys required** |
+| Config prefix | `METAMORPH_*` |
+| Method paper | [Harness² · arXiv:2610.14224](https://arxiv.org/abs/2610.14224) |
 
-## Features
-
-- **Self-evolving harness loop** — Propose–Probe–Compose with explicit R/P ledgers
-- **Dual recursion modes** — parallel exploration vs sequential refinement
-- **Experience library** — cross-task retention inside a domain
-- **Offline-first Demo** — deterministic improver + real Python script execution
-- **Eval scorecard CLI** — regenerable Markdown/JSON scorecard (`metamorph eval`)
-- **Substrate surfaces** — OpenCode / Codex tree specs and trajectory renderers
-- **Benchmark skeletons** — LAB / JobBench / WorkBuddy adapters (offline contracts)
-- **International docs** — English + Simplified Chinese READMEs ([i18n guide](docs/i18n.md))
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/▶%20Quick%20start-offline%20in%20minutes-111827?style=for-the-badge" alt="Quick start" /></a>
+</p>
 
 ---
 
 ## Contents
 
 - [Why Metamorph?](#why-metamorph)
-- [Features](#features)
+- [Highlights](#highlights)
+- [Architecture](#architecture)
+- [How it works](#how-it-works)
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
 - [CLI](#cli)
-- [Architecture](#architecture)
 - [Evaluation](#evaluation)
 - [Benchmarks](#benchmarks)
 - [Configuration](#configuration)
 - [Project layout](#project-layout)
+- [Internationalization](#internationalization)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
 - [License](#license)
 - [Citation](#citation)
+
+---
+
+## Highlights
+
+| Capability | What you get |
+|---|---|
+| **Self-evolving loop** | Propose–Probe–Compose with explicit `R=4k` / `P=3k` ledgers |
+| **Dual recursion** | `agg` (parallel explore) · `seq` (sequential refine) |
+| **Experience library** | Cross-task retention inside a domain |
+| **Offline-first** | Deterministic improver + real script execution — zero cloud required |
+| **Scorecard CLI** | Regenerable Markdown / JSON eval (`metamorph eval`) |
+| **Substrate surfaces** | OpenCode / Codex tree specs & trajectory renderers |
+| **Benchmark adapters** | Demo ✅ · LAB / JobBench / WorkBuddy skeletons |
+| **i18n docs** | EN · zh-CN · ja · ko · es · fr · de |
+
+---
+
+## Architecture
+
+Two recursion levels, one frozen model:
+
+```mermaid
+flowchart TB
+  subgraph Task["Task-level recursion"]
+    direction LR
+    B[Base harness] --> PPC
+    subgraph PPC["Propose → Probe → Compose"]
+      P1[Propose edits]
+      P2[Probe rollouts]
+      P3[Compose refined harness]
+      P1 --> P2 --> P3
+    end
+    PPC --> SEL[Selection]
+  end
+
+  subgraph Harnessing["Harnessing-level recursion"]
+    LIB[(Domain Library)]
+    REF[Reflection / lessons]
+  end
+
+  SEL --> REF
+  REF --> LIB
+  LIB -.->|next tasks| B
+  SEL --> JUDGE[Judge → Report]
+```
+
+**Package map** (method vs executor vs bench stay separated — scores never leak into improver context):
+
+```mermaid
+flowchart LR
+  CLI[cli] --> CORE[core.*]
+  CORE --> DEMO[demo]
+  CORE --> SUB[substrate]
+  CORE --> BENCH[benchmarks.*]
+  CORE --> EVAL[eval / judge / report]
+  SUB --> OC[OpenCode surface]
+  SUB --> CX[Codex surface]
+  BENCH --> LAB[LAB]
+  BENCH --> JB[JobBench]
+  BENCH --> WB[WorkBuddy]
+```
+
+| Layer | Package | Role |
+|-------|---------|------|
+| Recursion | `core.recursion` | Propose–Probe–Compose stages |
+| Schedule | `core.schedule` | Domain sweep, namespaces, ledgers |
+| Library | `core.library` | Experience retention |
+| Selection | `core.selection` | Choose anonymized finals |
+| Judge / Report / Eval | `core.judge` · `report` · `eval` | Scoring pipeline |
+| Tree / Context | `core.tree` · `context` | Harness I/O + leak tripwires |
+| Demo | `demo` | Deterministic offline cell |
+| Substrates | `substrate` | OpenCode / Codex surfaces |
+| Benchmarks | `benchmarks.*` | LAB / JB / WB adapters |
+
+Eight editable harness surfaces: **system prompt · guardrails · memory · tool guidance · subagents · skills · scripts · plugins**.
+
+---
+
+## How it works
+
+1. **Propose** — edit the harness under improvement budget **P**
+2. **Probe** — execute candidates under rollout budget **R**
+3. **Compose** — accept or reject via `acceptTree`
+4. **Library** — keep evidence-backed lessons for later tasks
+5. **Judge / Report** — grade selections into mode×k figures
+
+**Budgets (paper identity):** `R = 4k` rollouts, `P = 3k` improvement stages per mode.  
+**Modes:** `agg` (parallel) · `seq` (sequential).
+
+> At `k=1`, parallel and sequential follow the same procedure — any score gap is a **noise floor**, not an effect. Gains at `k≥2` must clear that floor.
+
+Contrastive refinement compares *behaviors* of different harnesses on the same task — without peeking at graders, rubrics, or ground truth during improvement.
 
 ---
 
@@ -87,14 +181,14 @@ Paper main-table service (separate Python process): [metamorph-eval-service](htt
 git clone https://github.com/linuslin-cto/Metamorph.git
 cd Metamorph
 
-# Tests (includes self-evolution scorecard)
+# Full test suite (includes self-evolution scorecard)
 mvn test
 
 # Preflight
 mvn -q exec:java -Dexec.mainClass=com.metamorph.cli.MetamorphMain \
   -Dexec.args="check --bench demo"
 
-# Offline Propose–Probe–Compose demo
+# Offline Propose–Probe–Compose (no API keys)
 mvn -q exec:java -Dexec.mainClass=com.metamorph.cli.MetamorphMain \
   -Dexec.args="demo --output runs/demo --k 2"
 
@@ -103,7 +197,7 @@ mvn -q exec:java -Dexec.mainClass=com.metamorph.cli.MetamorphMain \
   -Dexec.args="eval --output runs/eval --k 1 --report docs/EVAL.md --json docs/eval-scorecard.json"
 ```
 
-> At `k=1`, parallel and sequential follow the same procedure — any score gap is a **noise floor**, not an effect. Effects at `k≥2` must clear that floor.
+Latest offline contract: **[`docs/EVAL.md`](docs/EVAL.md)** → **PASS / 100**.
 
 ---
 
@@ -128,45 +222,14 @@ mvn -q exec:java -Dexec.mainClass=com.metamorph.cli.MetamorphMain \
 
 ---
 
-## Architecture
-
-```
-┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-│   Propose   │────▶│    Probe    │────▶│   Compose   │
-│ edit harness│     │  rollouts   │     │ acceptTree  │
-└─────────────┘     └─────────────┘     └──────┬──────┘
-       ▲                                       │
-       │         Library (cross-task)          │
-       └───────────────────────────────────────┘
-                         │
-                         ▼
-               Selection → Judge → Report
-```
-
-| Layer | Package (sketch) | Role |
-|-------|------------------|------|
-| Recursion | `core.recursion` | Propose–Probe–Compose stages |
-| Schedule | `core.schedule` | Domain sweep, namespace, ledgers |
-| Library | `core.library` | Experience retention |
-| Selection | `core.selection` | Choose anonymized finals |
-| Judge / Report / Eval | `core.judge`, `core.report`, `core.eval` | Scoring pipeline |
-| Tree / Context | `core.tree`, `core.context` | Harness I/O + leak tripwires |
-| Demo | `demo` | Deterministic offline cell |
-| Substrates | `substrate` | OpenCode / Codex surfaces |
-| Benchmarks | `benchmarks.*` | LAB / JB / WB adapters |
-
-Editable harness components follow the eight-surface model: system prompt, guardrails, memory, tool guidance, subagents, skills, scripts, and plugins/hooks.
-
----
-
 ## Evaluation
 
-Metamorph ships an offline scorecard aligned with the paper-style figure pipeline:
+Offline scorecard dimensions aligned with the paper-style figure pipeline:
 
-| Dimension | Meaning |
-|-----------|---------|
-| `base_fails` | Stock harness fails the criterion (room to evolve) |
-| `sweep_complete` | Domain sweep finishes without failures |
+| ID | Meaning |
+|----|---------|
+| `base_fails` | Stock harness fails (room to evolve) |
+| `sweep_complete` | Domain sweep finishes cleanly |
 | `budget_identity` | Ledgers report `R=4k`, `P=3k` |
 | `evolved_passes` | Selected runs pass after evolution |
 | `self_evolution_lift` | Base fail → evolved pass |
@@ -175,11 +238,11 @@ Metamorph ships an offline scorecard aligned with the paper-style figure pipelin
 | `dual_modes` | Both `agg` and `seq` graded |
 | `noise_floor_k1` / `modes_clear_at_k` | k=1 floor vs k≥2 clear-bar |
 
-Latest checked-in report: **[`docs/EVAL.md`](docs/EVAL.md)** · machine-readable: [`docs/eval-scorecard.json`](docs/eval-scorecard.json)
-
 ```bash
 mvn -q test -Dtest=SelfEvolutionTest,EvalScorecardTest
 ```
+
+Machine-readable snapshot: [`docs/eval-scorecard.json`](docs/eval-scorecard.json)
 
 ---
 
@@ -190,15 +253,15 @@ mvn -q test -Dtest=SelfEvolutionTest,EvalScorecardTest
 | **Demo** | ✅ Full | Deterministic improver; self-evolution proof |
 | **LAB** | Skeleton | Nested deliverables; execute needs upstream pin |
 | **JobBench** | Skeleton | Isolation, staging, exit notes, rubric quarantine |
-| **WorkBuddy** | Skeleton | Body threshold, verifier score precedence, Jinja check |
+| **WorkBuddy** | Skeleton | Verifier score precedence, Jinja check |
 
-Live executors (bun / containers / pinned judges) are intentionally out of the default offline path. Use `setup --dry-run` to inspect what a full install would require.
+Live executors (bun / containers / pinned judges) stay off the default offline path. Use `setup --dry-run` to inspect a full install plan.
 
 ---
 
 ## Configuration
 
-Environment variables use the **`METAMORPH_`** prefix (shell overrides `.env`).
+Shell env overrides `.env`. Prefix: **`METAMORPH_`**.
 
 | Variable | Purpose |
 |----------|---------|
@@ -218,21 +281,38 @@ Secrets listed in `Config.SCRUB_ENV` are stripped from child process environment
 
 ```
 Metamorph/
-├── README.md / README.zh-CN.md   # i18n entry docs
-├── CONTRIBUTING.md               # PR checklist (EN + zh-CN)
+├── README.md · README.<locale>.md   # multi-language entry docs
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── docs/
-│   ├── i18n.md                   # language policy
-│   ├── EVAL.md                   # latest scorecard
+│   ├── i18n.md                      # language policy
+│   ├── EVAL.md                      # latest scorecard
 │   └── eval-scorecard.json
 └── src/main/java/com/metamorph/
-    ├── cli/                      # metamorph subcommands
-    ├── core/                     # method core
-    ├── demo/                     # offline demo
-    ├── benchmarks/               # lab / jb / wb
-    ├── substrate/                # OpenCode / Codex
-    └── install/                  # third_party checklist
+    ├── cli/                         # subcommands
+    ├── core/                        # method core
+    ├── demo/                        # offline demo
+    ├── benchmarks/                  # lab / jb / wb
+    ├── substrate/                   # OpenCode / Codex
+    └── install/                     # third_party checklist
 ```
+
+---
+
+## Internationalization
+
+| Locale | File |
+|--------|------|
+| English (default) | [`README.md`](README.md) |
+| 简体中文 | [`README.zh-CN.md`](README.zh-CN.md) |
+| 日本語 | [`README.ja.md`](README.ja.md) |
+| 한국어 | [`README.ko.md`](README.ko.md) |
+| Español | [`README.es.md`](README.es.md) |
+| Français | [`README.fr.md`](README.fr.md) |
+| Deutsch | [`README.de.md`](README.de.md) |
+
+Policy & contribution rules: [`docs/i18n.md`](docs/i18n.md).  
+Identifiers, CLI flags, and env vars stay English in every locale.
 
 ---
 
@@ -240,25 +320,20 @@ Metamorph/
 
 | Doc | Description |
 |-----|-------------|
-| [README (EN)](README.md) | This file |
-| [README (zh-CN)](README.zh-CN.md) | 简体中文 |
-| [Internationalization](docs/i18n.md) | Language file conventions |
 | [Evaluation scorecard](docs/EVAL.md) | Self-evolution PASS/FAIL report |
-| [Eval service](https://github.com/linuslin-cto/metamorph-eval-service) | Standalone Python main-table API |
-| [Main table snapshot](docs/MAIN_TABLE.md) | WB/JB/LAB cell export |
-| [Contributing](CONTRIBUTING.md) | PR checklist (EN + zh-CN) |
+| [i18n guide](docs/i18n.md) | Language conventions |
+| [Contributing](CONTRIBUTING.md) | PR checklist |
+| [Eval service](https://github.com/linuslin-cto/metamorph-eval-service) | Optional standalone Python main-table API |
 
 ---
 
 ## Contributing
 
-Issues and PRs are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full checklist. In short:
+1. Run `mvn test` before opening a PR  
+2. When changing user-facing CLI / eval semantics, update **all shipped README locales**  
+3. Regenerate `docs/EVAL.md` if scorecard dimensions change  
 
-1. Run `mvn test` before opening a PR
-2. Keep docs bilingual when changing user-facing CLI or eval semantics (`README.md` + `README.zh-CN.md`)
-3. Regenerate `docs/EVAL.md` if scorecard dimensions change
-
-See [docs/i18n.md](docs/i18n.md) for translation rules.
+Full checklist: [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ---
 
@@ -271,7 +346,7 @@ Third-party benchmarks and pins, when present, retain their upstream licenses.
 
 ## Citation
 
-Metamorph implements the Propose–Probe–Compose recursive harnessing method. If you use this work in research, please also cite the method paper:
+Metamorph implements the Propose–Probe–Compose recursive harnessing method. If you use this work in research, please cite:
 
 ```bibtex
 @article{xu2026harness2,
@@ -286,6 +361,6 @@ Metamorph implements the Propose–Probe–Compose recursive harnessing method. 
 ---
 
 <p align="center">
-  <b>Metamorph</b> — evolve the harness, keep the model fixed.
+  <b>Metamorph</b> — evolve the harness, keep the model fixed.<br/>
+  <sub>If this helps your research or product, a ⭐ is the nicest thank-you.</sub>
 </p>
-

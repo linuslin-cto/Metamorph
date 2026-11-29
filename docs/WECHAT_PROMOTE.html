@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Metamorph 公众号文稿 · 一键复制</title>
+  <style>
+    :root {
+      --bg: #f3f0ea;
+      --card: #fffdf8;
+      --ink: #2b2b2b;
+      --muted: #6b6b6b;
+      --accent: #b45309;
+      --line: #e8e0d4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #fde68a55, transparent 60%),
+        radial-gradient(900px 400px at 100% 0%, #fdba7455, transparent 55%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(60, 40, 10, 0.06);
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.25);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid #f0d9b5;
+      box-shadow: none;
+    }
+    .hint {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .toast {
+      display: none;
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 13px;
+      border: 1px solid #a7f3d0;
+    }
+    .toast.show { display: block; }
+    .preview-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 8px 0 10px;
+    }
+    .frame {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 16px 40px rgba(60, 40, 10, 0.07);
+    }
+    /* 可复制到公众号的正文区域：样式尽量内联，便于粘贴保留 */
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar">
+      <h1>公众号排版预览 · 可一键复制</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn secondary" type="button" onclick="selectArticle()">选中全文</button>
+        <button class="btn" type="button" onclick="copyArticle()">一键复制到公众号</button>
+      </div>
+    </div>
+    <p class="hint">用法：点「一键复制」→ 打开微信公众号后台图文编辑器 → Ctrl+V 粘贴。标题请单独填写。下方「图片」处可换成你的截图。</p>
+    <div id="toast" class="toast">已复制。去公众号编辑器粘贴即可。</div>
+    <div class="preview-label">预览（手机宽度观感）</div>
+    <div class="frame">
+      <!-- section#article 是复制目标：全部用内联样式 -->
+      <section id="article" style="max-width:677px;margin:0 auto;padding:22px 18px 28px;font-family:mp-quote,-apple-system-font,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Hiragino Sans GB','Microsoft YaHei UI','Microsoft YaHei',Arial,sans-serif;font-size:16px;line-height:1.85;color:#333333;letter-spacing:0.3px;word-break:break-word;background:#ffffff;">
+
+        <p style="margin:0 0 18px;padding:0;font-size:15px;line-height:1.75;color:#666666;text-align:center;">标题建议单独填写<br/><span style="color:#111111;font-size:18px;font-weight:600;line-height:1.5;">别只卷模型了，我把 Agent 的壳做成了可进化对象</span></p>
+
+        <p style="margin:0 0 22px;padding:14px 0 0;border-top:1px solid #eeeeee;font-size:16px;line-height:1.85;color:#333333;">经过这几周通宵啃论文、对着代码反复实践，终于把成果开源了。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:17px;line-height:1.85;color:#111111;font-weight:600;">名字叫 Metamorph。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">它不是又一份「帮你调 prompt」的笔记，而是一套真能跑的 Java 框架。核心就一件事，别再死拧那一层壳，让壳自己在任务里被对比、被合成、被跨任务记住。模型权重可以一动不动。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">我被这个设定缠住很久了。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">你要是也天天泡 Agent，大概听腻了这些词，Claude Code、Codex、OpenCode、Skills、子 Agent、钩子。聊来聊去，多半是怎么把干活那个循环周围的零件配得更顺手。旋钮越多，人越像运维。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">可开放世界里的活，不是配一次就能吃一辈子。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">题面会变。领域会变。客户更不会把 grader 塞进你的上下文。人靠经验拧 system prompt，拧到某个点就会撞墙。撞墙之后怎么办？很多人的答案是换更大的模型。我有时候觉得，这答案诚实，但不完整。</p>
+
+        <p style="margin:28px 0;padding:0;font-size:18px;line-height:1.6;color:#111111;font-weight:600;text-align:center;">壳还在。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">壳还在决定，你能不能把那点强，稳定地用在没见过的活上。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">说到这个，得先把名字掰开。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;"><span style="color:#b45309;font-weight:600;">Harness</span>，就是模型周围那整套东西。系统提示、护栏、记忆、工具说明、技能、子 Agent、脚本、插件。没有它，模型只是会聊天。有了它，模型才能当 Agent。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;"><span style="color:#b45309;font-weight:600;">Harnessing</span>，就是优化这套壳的过程。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">Google Research 那篇 Harness²，把 Harnessing 写成了可复现的实验协议。论文在 arXiv，编号 2610.14224，仓库是 google-research/harness2。Propose、Probe、Compose。并行和串行两套递归。预算钉死，R 等于 4k，P 等于 3k。改进时故意不让你偷看分数，选定再 judge。跨任务时，把整棵壳连同可证伪的 lesson，塞进按领域划分的经验库。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">我读完那套东西，第一反应不是「哇又一个框架」，而是「这规矩太硬了，硬到我想用另一门语言，把它长进自己的工程里」。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:17px;line-height:1.85;color:#111111;font-weight:600;">于是有了 Metamorph。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">坐标很直白，<a href="https://github.com/linuslin-cto/Metamorph" style="color:#b45309;text-decoration:underline;" target="_blank" rel="noopener">github.com/linuslin-cto/Metamorph</a>。Java 21，Maven，Apache-2.0。包名 com.metamorph，配置前缀 METAMORPH_*。离线 Demo 不需要 API Key。你今天就能在本机，把 Propose–Probe–Compose 那条水管跑通。</p>
+
+        <p style="margin:28px 0;padding:18px 14px;background:#faf7f2;border:1px dashed #e8dcc8;border-radius:10px;text-align:center;color:#9a7b4f;font-size:14px;line-height:1.6;">【图片占位】仓库主页 / Demo 跑通截图<br/>粘贴后在公众号里替换为本地图片</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">我为什么非要用 Java 再做一遍？</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">坦率的讲，不完全是情怀。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">Python 研究仓很适合长论文、长评测、长补丁链。可很多团队的生产面在 JVM，日志、发布、依赖治理、CI 门槛，都长在那一侧。你要是只把 Harness² 当论文读，过两周就忘了。你要是把它落成自己仓库里能 mvn test 的对象，规矩才会变成肌肉记忆。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">Metamorph 干的事，就是把那套方法骨架搬进可维护的工程对象。确定性 improver 改 harness，真实脚本执行，账本校验 R 和 P，agg 与 seq 双模式，Library 跨任务留材料，再走 Judge 到 Report。离线 scorecard 现在是 PASS，综合分 100。k 等于 1 和 k 等于 2 都过。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">你可能会问，100 分是不是自己给自己打的？？？</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">问得好。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">离线 Demo 测的是方法契约，不是刷榜刷出来的 LiveLLM 主表。基座 harness 故意不及格，进化后的 selection 要通过同一准则。预算身份要对上，Library 要留下文件，Judge→Report 均分要够高。k 等于 1 时，agg 和 seq 的分差只能落在噪声地板里。这些条目写在 docs/EVAL.md，机器可读的 JSON 也在。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">我自己也还在摸索 LiveLLM 全量。WorkBuddy、JobBench、LAB 那三张主表，要接 OpenCode 或 Codex，要烧真钱，还要拦网页泄漏。Metamorph 现在诚实标了边界。方法骨架过了，全量分数还没到论文 Table 那一档。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">可我偏偏觉得，这一步更值得先开源。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">因为大多数人缺的，不是又一张「我测了某某榜第一」的截图，而是一套能在自己机器上复现的纪律。先让水管通，再谈烧大模型。先让账本对得上，再谈增益是不是玄学。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">回到框架本身，我觉得它真正好看的地方，不在命令行炫不炫。</p>
+
+        <p style="margin:28px 0;padding:0;font-size:18px;line-height:1.6;color:#111111;font-weight:600;text-align:center;">在于它逼你把壳当成显式对象。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">没有路径白名单，没有校验，没有 diff，就没有 Propose。只会往 system prompt 里堆字，进不了这个游戏。同任务至少得有对比，base 跑一遍，改动版跑一遍，看产物。凭感觉拧文案，和这套东西不是一路人。改进时尽量别偷看分数，选定再 judge。这是实验纯度，也是对开放世界四个字的尊重。跨任务记忆尽量存整棵壳，外加可证伪的 lesson。一句「下次注意格式」，迁移价值极低。预算和 resume 要写进协议，否则递归优化，很难跟多烧了几次 token 区分开。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">这些话听着像纪律。</p>
+
+        <p style="margin:28px 0;padding:0;font-size:18px;line-height:1.6;color:#111111;font-weight:600;text-align:center;">纪律有时候很烦。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">命名空间、指纹、账本恒等、mode 库隔离，全是簿记。一开始可能会有点笨拙，花的时间比手动改两句 prompt 还长。这正常。。。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">可配置 Agent 的代价是复杂。可实验的 harnessing，代价是更重的簿记。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">我也面临这个问题。一边觉得 Agent 要能配，一边又觉得开放任务上人配不久。Metamorph 没有取消配置，它是在配置后面，加了一层可记账的改进协议。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">你想想工具史里反复出现的那一幕。先是人手工打磨工具，然后是人发明能制造工具的工具，再往后，制造过程开始留下可复现的工艺记录。Agent 的壳，大概正站在第二跳到第三跳的门槛上。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">模型还会继续变强。壳不会消失。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">壳只会更决定，你能不能把那点强，用在明天才出现的那单活上。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">如果你想上手，我建议你别一上来就烧大模型。</p>
+
+        <p style="margin:0 0 14px;padding:0;font-size:16px;line-height:1.85;color:#333333;">先把 Metamorph clone 下来。Java 21，Maven。跑离线 eval，看 docs/EVAL.md 是不是 PASS。命令大致是这样，</p>
+
+        <p style="margin:0 0 22px;padding:14px 16px;background:#1f2937;color:#f3f4f6;border-radius:10px;font-family:Consolas,'SF Mono',Menlo,Monaco,monospace;font-size:12px;line-height:1.7;overflow-wrap:anywhere;word-break:break-all;">mvn -q exec:java -Dexec.mainClass=com.metamorph.cli.MetamorphMain -Dexec.args="eval --output runs/eval --k 1 --report docs/EVAL.md --json docs/eval-scorecard.json"</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">水管通了，再谈接执行器和真评测集。</p>
+
+        <p style="margin:0 0 10px;padding:0;font-size:16px;line-height:1.85;color:#333333;">仓库再放一次。</p>
+
+        <p style="margin:0 0 10px;padding:0;font-size:16px;line-height:1.85;text-align:center;"><a href="https://github.com/linuslin-cto/Metamorph" style="color:#b45309;text-decoration:underline;font-weight:600;" target="_blank" rel="noopener">github.com/linuslin-cto/Metamorph</a></p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:15px;line-height:1.85;color:#666666;text-align:center;">论文参照，<a href="https://arxiv.org/abs/2610.14224" style="color:#b45309;text-decoration:underline;" target="_blank" rel="noopener">arxiv.org/abs/2610.14224</a></p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">我自己也还在挖，不成熟的地方很多，三基准 LiveLLM 执行还是骨架。这些坑我摆桌上，不藏。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">可我还是想把它推出去。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">因为过去两年，行业把大量热情花在「让 Agent 更好配」上，旋钮已经拧得很深了。Metamorph 想做的，是在旋钮后面再加一层。旋钮本身，也能在任务洪流里被对比、被合成、被跨任务记住。而且最好别偷看标准答案。</p>
+
+        <p style="margin:0 0 22px;padding:0;font-size:16px;line-height:1.85;color:#333333;">屏幕前的你要是也觉得，壳不该永远靠人肉夜航，来仓库里逛一逛。点个 Star，提个 Issue，跑一遍 Demo。哪怕只是骂两句文档写得不清楚，都比沉默有用。</p>
+
+        <p style="margin:28px 0 18px;padding:16px 0 0;border-top:1px solid #eeeeee;font-size:15px;line-height:1.85;color:#555555;">以上，既然看到这里了，如果觉得不错，随手点个赞、在看、转发三连吧。如果想第一时间收到推送，也可以给我个星标⭐</p>
+
+        <p style="margin:0;padding:0;font-size:15px;line-height:1.85;color:#555555;text-align:center;">谢谢你看我的文章，我们，下次再见。</p>
+
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function articleNode() {
+      return document.getElementById("article");
+    }
+    function showToast(msg) {
+      var t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 2600);
+    }
+    function selectArticle() {
+      var el = articleNode();
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      showToast("已选中正文，可直接 Ctrl+C。");
+    }
+    async function copyArticle() {
+      var el = articleNode();
+      try {
+        // 优先复制富文本 HTML，公众号编辑器可保留段落与链接
+        var html = el.innerHTML;
+        var text = el.innerText;
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              "text/html": new Blob([html], { type: "text/html" }),
+              "text/plain": new Blob([text], { type: "text/plain" })
+            })
+          ]);
+        } else {
+          selectArticle();
+          var ok = document.execCommand("copy");
+          if (!ok) throw new Error("execCommand failed");
+        }
+        showToast("已复制排版正文。打开公众号编辑器 Ctrl+V 即可。");
+      } catch (e) {
+        selectArticle();
+        showToast("自动复制受限，已帮你选中全文，请手动 Ctrl+C。");
+      }
+    }
+  </script>
+</body>
+</html>

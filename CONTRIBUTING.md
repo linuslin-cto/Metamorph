@@ -7,7 +7,7 @@
 Thanks for contributing. Please:
 
 1. Run `mvn test` before opening a PR.
-2. Keep user-facing docs bilingual: update both `README.md` and `README.zh-CN.md` when CLI or eval semantics change.
+2. Keep user-facing docs in sync across **all shipped locales** (`README.md`, `README.zh-CN.md`, `README.ja.md`, `README.ko.md`, `README.es.md`, `README.fr.md`, `README.de.md`) when CLI or eval semantics change. See depth tiers in [docs/i18n.md](docs/i18n.md).
 3. Follow [docs/i18n.md](docs/i18n.md) for translation rules (identifiers stay English).
 4. If scorecard dimensions change, regenerate:
 
@@ -24,7 +24,7 @@ mvn -q exec:java -Dexec.mainClass=com.metamorph.cli.MetamorphMain \
 感谢贡献。请：
 
 1. 提交 PR 前运行 `mvn test`。
-2. 变更面向用户的 CLI / 评测语义时，同步更新 `README.md` 与 `README.zh-CN.md`。
+2. 变更面向用户的 CLI / 评测语义时，同步更新**全部已发布** README 语言（见 [docs/i18n.md](docs/i18n.md) 深度分级）。
 3. 翻译约定见 [docs/i18n.md](docs/i18n.md)（标识符保持英文）。
 4. 若 scorecard 维度变化，请按上方命令重新生成 `docs/EVAL.md`。
 5. 优先小而清晰的 PR，说明「为什么改」。
